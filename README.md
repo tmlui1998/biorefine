@@ -72,8 +72,7 @@ The kinetic model resolves this overall reaction into three consecutive reversib
 For each step $j$, the forward and reverse reactions use a mass-action-inspired rate law:
 
 $$
-r_j = a_{cat}\left(k_{f,j}(T)C_{G_j}C_{MeOH}
-- k_{r,j}(T)C_{G_{j+1}}C_{FAME}\right)
+r_{j} = a_{cat} (k_{f,j}(T) C_{G_{j}} C_{MeOH} - k_{r,j}(T) C_{G_{j+1}} C_{FAME})
 $$
 
 $G_j$ denotes the successive glyceride species in the chain TG → DG → MG → GL. The catalyst multiplier is based on the NaOH mass fraction.
@@ -226,10 +225,7 @@ where $MW$ is the vector of molecular weights in kg/kmol. Elemental conservation
 For component $i$ in physical equipment instance $u$,
 
 $$
-\frac{dm_{u,i}}{dt}
-= \dot m_{u,i}^{in} - \dot m_{u,i}^{out}
-+ MW_i\sum_j \nu_{i,j}\dot\xi_{u,j}
-- \dot m_{u,i}^{drain}
+\frac{d m_{u,i}}{d t} = \dot{m}_{u,i}^{in} - \dot{m}_{u,i}^{out} + MW_{i} \sum_{j} \nu_{i,j} \dot{\xi}_{u,j} - \dot{m}_{u,i}^{drain}
 $$
 
 where $m_{u,i}$ is the component inventory (kg), $MW_i$ is the molecular weight (kg/kmol), $\nu_{i,j}$ is a signed stoichiometric coefficient, and $\dot\xi_{u,j}$ is the reaction extent rate (kmol/h).
