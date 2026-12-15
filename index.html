@@ -53,7 +53,7 @@
         <div class="sectionhead">
           <div class="eyebrow">REACTION NETWORK</div>
           <h2>Chemical reactions</h2>
-          <p>Every reaction defined in the Python model, including the net reaction and the optional side reactions.</p>
+          <p>The main reactions used in the Python model, including the overall transesterification reaction and its three individual steps.</p>
         </div>
         <article class="reaction-card">
           <div class="charthead">
@@ -111,6 +111,7 @@
           <div class="equation reaction-eq">3 NaOH + H<sub>3</sub>PO<sub>4</sub> → Na<sub>3</sub>PO<sub>4</sub> + 3 H<sub>2</sub>O</div>
           <p>Phosphoric acid neutralises the residual sodium hydroxide in the glycerol-rich stream. The model uses a fast, finite stoichiometric rate approximation.</p>
         </article>
+        <article>
           <h3>Chemical abbreviations</h3>
           <div class="chemical-key">
             <span><b>FFA</b> — Oleic acid</span>
@@ -201,6 +202,12 @@
             </div>
             <div id="detail" class="detail" hidden></div>
           </article>
+          <!-- app.js updates these metadata elements before rendering the diagram.
+               Keep both IDs, even if the metadata is not displayed on the page. -->
+          <div hidden>
+            <p id="source"></p>
+            <p id="balance"></p>
+          </div>
         </div>
         <article id="loading" role="status">Loading simulation…</article>
       </section>
