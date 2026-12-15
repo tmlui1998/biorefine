@@ -199,15 +199,8 @@
             <div class="diagram-scroll" tabindex="0" aria-label="Scrollable process flow diagram">
               <svg id="diagram" viewBox="0 0 2198 1834" role="group" aria-label="Biodiesel process flow diagram"></svg>
             </div>
-            <p class="muted">Zero chemical flows are omitted from stream labels unless a single chemical is selected. Click any stream or equipment to inspect all 14 species. Scroll horizontally to explore the full process diagram.</p>
             <div id="detail" class="detail" hidden></div>
           </article>
-          <details>
-            <summary>Model basis and limitations</summary>
-            <p id="source"></p>
-            <p>Playback uses precomputed SciPy BDF trajectories, not a live browser ODE solver. Chemical flow values derive from the model's kinetic and recovery-based separation equations. Heat exchangers and pumps are lumped; the diagram represents modeled equipment connections and does not imply a detailed P&amp;ID. The model is educational, not a real-plant operating procedure.</p>
-            <p id="balance"></p>
-          </details>
         </div>
         <article id="loading" role="status">Loading simulation…</article>
       </section>
