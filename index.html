@@ -11,13 +11,7 @@
   <body>
     <main>
       <header>
-        <div class="eyebrow">BIOREFINE / PROCESS ENGINEERING</div>
         <h1>Biodiesel <span>plant simulator.</span></h1>
-        <p>Dynamic mass flow and equipment operation — Zhang et al. process model</p>
-        <div class="statusline">
-          <span>SCIPY BDF   /   14 CHEMICAL SPECIES   /   10 PROCESS UNITS</span>
-          <span id="headerstatus">Simulation playback</span>
-        </div>
       </header>
       <nav role="tablist" aria-label="Simulation stage">
         <button role="tab" aria-selected="true" data-stage="overview">Overview</button>
@@ -117,29 +111,6 @@
           <div class="equation reaction-eq">3 NaOH + H<sub>3</sub>PO<sub>4</sub> → Na<sub>3</sub>PO<sub>4</sub> + 3 H<sub>2</sub>O</div>
           <p>Phosphoric acid neutralises the residual sodium hydroxide in the glycerol-rich stream. The model uses a fast, finite stoichiometric rate approximation.</p>
         </article>
-        <article class="reaction-card">
-          <div class="charthead">
-            <div>
-              <div class="eyebrow">RXN-04 · R-101 (optional)</div>
-              <h3>FFA saponification</h3>
-            </div>
-            <span class="tag optional">Not active in playback</span>
-          </div>
-          <div class="equation reaction-eq">FFA + NaOH → SOAP + H<sub>2</sub>O</div>
-          <p>Free fatty acid can react with sodium hydroxide to form sodium oleate (soap) and water. This optional reaction is defined in the code but disabled in the current dynamic simulations.</p>
-        </article>
-        <article class="reaction-card">
-          <div class="charthead">
-            <div>
-              <div class="eyebrow">RXN-05 · R-101 (optional)</div>
-              <h3>Acid carryover neutralisation</h3>
-            </div>
-            <span class="tag optional">Not active in playback</span>
-          </div>
-          <div class="equation reaction-eq">H<sub>2</sub>SO<sub>4</sub> + 2 NaOH → Na<sub>2</sub>SO<sub>4</sub> + 2 H<sub>2</sub>O</div>
-          <p>Residual sulfuric acid may consume alkaline catalyst, forming sodium sulfate and water. Defined but disabled in the current dynamic simulations.</p>
-        </article>
-        <article>
           <h3>Chemical abbreviations</h3>
           <div class="chemical-key">
             <span><b>FFA</b> — Oleic acid</span>
@@ -240,7 +211,6 @@
         </div>
         <article id="loading" role="status">Loading simulation…</article>
       </section>
-      <footer>Biorefine • Biodiesel production from waste cooking oil • Based on Zhang et al. (2003), Process II</footer>
     </main>
     <script src="app.js" defer></script>
   </body>
