@@ -101,14 +101,6 @@ $$
 
 The dynamic model uses a fast, finite stoichiometric approximation, with a rate equal to 100 per hour multiplied by the limiting reactant amount expressed as reaction extent (kmol). Salt is then separated in X-302.
 
-### Optional side reactions
-
-| Reaction | Equation | Model status |
-|---|---|---|
-| RXN-04: FFA saponification | FFA + NaOH → SOAP + H2O | Defined; disabled in dashboard simulation |
-| RXN-05: Acid carryover | H2SO4 + 2 NaOH → Na2SO4 + 2 H2O | Defined; disabled in dashboard simulation |
-
-The overall TG reaction is not counted again when the three individual kinetic steps are used.
 
 ## 3. Mathematical model
 
@@ -222,8 +214,6 @@ The second matrix is the chemical stoichiometric matrix $S$, with one row per ch
 | Na2SO4 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | DG | 0 | 1 | -1 | 0 | 0 | 0 | 0 |
 | MG | 0 | 0 | 1 | -1 | 0 | 0 | 0 |
-
-*Columns 04 and 05 are optional and inactive in the dashboard simulation.* For each reactor only its applicable reaction columns are evaluated. If the vector of reaction extent rates is $\dot{\boldsymbol{\xi}}$ (kmol/h), the corresponding component mass-generation rate is
 
 $$
 \mathbf{r}_m=\mathrm{diag}(MW)S\dot{\boldsymbol{\xi}}
