@@ -23,8 +23,6 @@ The diagram represents the ten material-processing units in the model. Heat exch
 | T-401 | FAME purification | Produces the biodiesel product stream | 190 |
 | T-501 | Glycerol purification | Produces the glycerol-rich coproduct | 64 |
 
-\* Default dynamic setpoint for equipment without an explicitly specified temperature. The values above are model parameters, not real-plant operating instructions. The stationary energy model may use distinct top and bottom outlet temperatures.
-
 ### Inputs and outputs
 
 The nominal feed is 1,050 kg/h of waste cooking oil, containing 6% FFA by mass and no initial water. Other model inputs include the fresh methanol split, catalyst and washing-agent flow rates, equipment geometry or residence times, recovery factors and temperature setpoints.
@@ -69,7 +67,7 @@ The kinetic model resolves this overall reaction into three consecutive reversib
 | RXN-02B | DG + MeOH ⇌ MG + FAME |
 | RXN-02C | MG + MeOH ⇌ GL + FAME |
 
-For each step $j$, the forward and reverse reactions use a mass-action-inspired rate law:
+For each step $j$, the forward and reverse reactions use the rate law:
 
 $$
 r_{j} = a_{cat} (k_{f,j}(T) C_{G_{j}} C_{MeOH} - k_{r,j}(T) C_{G_{j+1}} C_{FAME})
@@ -86,8 +84,6 @@ k(T) = k_{ref}\exp\left[
 $$
 
 Temperatures in this equation are in kelvin, $E_a$ is the activation energy (J/mol), and $R$ is the gas constant (J/mol/K). Concentrations are calculated from each reactor's component inventory, molecular weight and estimated liquid volume. Volumetric rates are multiplied by liquid volume to obtain reaction extent rates in kmol/h.
-
-**Source distinction:** Zhang et al. used fixed conversions of 100% FFA esterification and 95% alkaline transesterification because detailed kinetic constants were unavailable. The stationary solver preserves these assumptions with its reference mode. The project's reversible rates extend that model using literature-informed activation energies, relative rate constants and illustrative calibration assumptions. They are not Zhang's original kinetic parameters or experimentally validated rate laws.
 
 The esterification extension uses a forward activation energy of 50.745 kJ/mol, a reference forward constant of 110 m³/(kmol h) at 70°C, and an assumed equilibrium ratio of 5,000. For the transesterification chain, the model uses literature-informed relative forward and reverse rate parameters with an assumed common rate scaling of 60 at the 50°C reference temperature. The absolute kinetic calibration remains provisional.
 
@@ -122,29 +118,9 @@ Here, $A_{int}$ is the first ten rows of the routing matrix. The remaining six r
 
 ### Explicit routing matrix
 
-The following matrix is generated from the same `PlantNetwork.routing_matrix` used by the solvers. Its **rows are destinations**, and its **columns are source outlet ports**. A value of 1 routes the entire outlet stream into that destination. A value of 0 means no connection. The six sink rows are included so that no external product or waste disappears from the balance.
+The following matrix is generated based on the process flow diagram. A value of 1 routes the entire outlet stream into that destination. A value of 0 means no connection. The six sink rows are included so that no external product or waste disappears from the balance.
 
 Each stream identifier below is a column in the matrix.
-
-| Stream | Source port | Destination |
-|---|---|---|
-| S01 | R-100:out | T-100 |
-| S02 | T-100:top | R-101 |
-| S03 | T-100:bottom | T-101 |
-| S04 | T-101:top | R-100 |
-| S05 | T-101:bottom | PRETREATMENT_WASTE |
-| S06 | R-101:out | T-201 |
-| S07 | T-201:top | R-101 |
-| S08 | T-201:bottom | T-301 |
-| S09 | T-301:top | T-401 |
-| S10 | T-301:bottom | R-201 |
-| S11 | R-201:out | X-302 |
-| S12 | X-302:top | T-501 |
-| S13 | X-302:bottom | SALT_WASTE |
-| S14 | T-401:top | BIODIESEL |
-| S15 | T-401:bottom | HEAVY_RESIDUE |
-| S16 | T-501:top | LIGHT_WASTE |
-| S17 | T-501:bottom | GLYCEROL |
 
 ```text
 Equipment          S01 S02 S03 S04 S05 S06 S07 S08 S09 S10 S11 S12 S13 S14 S15 S16 S17
@@ -165,8 +141,6 @@ HEAVY_RESIDUE        0   0   0   0   0   0   0   0   0   0   0   0   0   0   1  
 LIGHT_WASTE          0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   1   0
 GLYCEROL             0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   1
 ```
-
-For example, S02 (T-100 top) feeds R-101; S04 (T-101 top) returns to R-100; and S07 (T-201 top) returns to R-101. Both methanol recycle loops are therefore resolved by the same routing multiplication as the once-through streams. The two outlet ports of a separator are calculated independently before routing, so the matrix does not need to estimate the split itself.
 
 For any species, e.g. methanol, column multiplication can be read explicitly:
 
@@ -195,7 +169,7 @@ The dynamic model applies the same recoveries to the calculated inventory-based 
 
 ### Stoichiometric matrix
 
-The second matrix is the chemical stoichiometric matrix $S$, with one row per chemical and one column per reaction, in the order used by the chemical register. A negative element consumes the species, and a positive element generates it. The overall RXN-02 reaction is omitted because it is the sum of steps 02A, 02B and 02C.
+The second matrix is the chemical stoichiometric matrix $S$, with one row per chemical and one column per reaction, in the order used by the chemical reaction.
 
 | Chemical | 01 | 02A | 02B | 02C | 03 | 04* | 05* |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -276,7 +250,7 @@ The thermodynamic module also contains neutral-species NRTL activity coefficient
 
 ## 4. Numerical solvers
 
-The model uses two complementary solvers. The stationary solver first estimates the nominal flow distribution and reactor residence times. The dynamic solver then calculates how inventories, temperatures, recycle streams and production rates evolve in time. Both use the same material-routing matrix described in Section 3.
+The model uses two complementary solvers. The stationary solver calculates the expected operating conditions of the plant, including mass flow rates, chemical compositions and reactor residence times. These provide reference parameters for the dynamic solver. The dynamic solver calculates how the plant moves from one operating condition to another over time, including start-up, normal operation and maintenance shutdown. 
 
 ### 4.1 Stationary solver: nonlinear recycle iteration
 
